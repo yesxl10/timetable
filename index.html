@@ -2,10 +2,25 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:white;color:#25252a;font:15px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}main{max-width:1020px;margin:auto;padding:0 clamp(5px,2vw,20px) 14px}header{display:flex;align-items:center;padding:15px 1%;gap:4px}header div{flex:1;min-width:0}small{color:#be6357;font-size:13px;font-weight:600}h1{font-size:clamp(20px,3.5vw,30px);margin:3px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}button,input,select{font:inherit;color:inherit;background:white;border:0;cursor:pointer;border-radius:10px;padding:10px}button:hover{filter:brightness(.96)}svg{display:block;width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 article{height:calc(100dvh - 102px);min-height:185px;overflow:auto;border:1px solid #e1e2e7;border-radius:16px;scrollbar-width:thin;--h:clamp(34.5px,6vh,63.75px);--edge:clamp(26px,5vw,46px)}
-#days,#grid{display:grid;grid-template-columns:var(--edge) repeat(7,minmax(0,1fr))}#days{position:sticky;top:0;z-index:4;background:white;text-align:center;font-size:13px;color:#65666e;line-height:35px;border-bottom:1px solid #e8e8eb}#days span,.col{border-left:1px solid #ececf0}#days span:last-child{color:#d56b67}#days span:nth-child(7){color:#5381c1}#days .today{background:#fff2ee;color:#d65e50;font-weight:700}
-#grid{position:relative;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--h) - 1px),#ececf0 calc(var(--h) - 1px) var(--h))}#hours div{height:var(--h);text-align:right;padding:3px 4px 0 0;font-size:12px;color:#81828a;font-variant-numeric:tabular-nums}.col{position:relative;cursor:pointer}.block{position:absolute;left:0;width:100%;border-radius:2px;color:white;border-bottom:1px solid white;text-align:left;overflow:hidden;padding:0;font-size:clamp(11px,1.95vw,17px);line-height:1.25;word-break:break-all;display:flex;flex-direction:column;align-items:flex-start;text-shadow:0 1px 2px #0002}.block b{padding:4px 4px 0;font-weight:650}.block span{padding:2px 4px;font-size:.83em;opacity:.94}.now{position:absolute;height:2px;background:#ed544c;width:100%;pointer-events:none;z-index:2}.now:before{content:'';position:absolute;left:-3px;top:-2px;border-radius:50%;background:inherit;width:6px;height:6px}
+#days,#grid{display:grid;grid-template-columns:var(--edge) repeat(7,minmax(0,1fr))}#days{position:sticky;top:0;z-index:4;background:white;text-align:center;font-size:13px;color:#65666e;line-height:35px;border-bottom:1px solid #e8e8eb}#days span,.col{border-left:1px solid #29292d}#days span:last-child{color:#d56b67}#days span:nth-child(7){color:#5381c1}#days .today{background:#fff2ee;color:#d65e50;font-weight:700}
+#grid{position:relative;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--h) - 1px),#29292d calc(var(--h) - 1px) var(--h))}#hours div{height:var(--h);text-align:right;padding:3px 4px 0 0;font-size:12px;color:#81828a;font-variant-numeric:tabular-nums}.col{position:relative;cursor:pointer}.block{position:absolute;left:0;width:100%;border-radius:2px;color:white;border-bottom:1px solid white;text-align:left;overflow:hidden;padding:0;font-size:clamp(11px,1.95vw,17px);line-height:1.25;word-break:break-all;display:flex;flex-direction:column;align-items:flex-start;text-shadow:0 1px 2px #0002}.block b{padding:4px 4px 0;font-weight:650}.block span{padding:2px 4px;font-size:.83em;opacity:.94}.now{position:absolute;height:2px;background:#ed544c;width:100%;pointer-events:none;z-index:2}.now:before{content:'';position:absolute;left:-3px;top:-2px;border-radius:50%;background:inherit;width:6px;height:6px}
 dialog{border:0;border-radius:20px;padding:20px;width:min(400px,95vw);color:inherit;max-height:94dvh}dialog::backdrop{background:#15192755}h2{margin:0;font-size:20px}section,.row{display:flex;align-items:center;gap:6px}section{justify-content:space-between}label{display:block;flex:1;font-size:13px;color:#60616b;min-width:0;margin:12px 0}input,select{display:block;width:100%;min-width:0;font-size:16px;background:#f4f5f7;margin-top:5px;color:#26272a;min-height:42px}input{cursor:text}button{font-weight:600}.row button{flex:1;padding:10px 0;background:#f3f4f6}.row .on,.primary{background:#30323b;color:white}.primary{width:100%;margin-top:14px}.danger,#warning,#error{color:#c04d43}#palette button{height:29px;border-radius:50%;padding:0;aspect-ratio:1;max-width:29px}#palette .chosen{outline:2px solid #333;outline-offset:2px}#palette{margin:14px 2px;justify-content:space-between}p{font-size:13px;line-height:1.55}#items button{width:100%;text-align:left;border-bottom:1px solid #eee;border-radius:0;font-size:14px;overflow-wrap:anywhere}#items i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}#warning{margin:0}#all{font-size:13px;color:#60616b}#hint{color:#666;margin:0}form{margin:0}
 @media(max-width:500px){header button{padding:7px}.block b,.block span{padding:3px 2px 0}#palette button{height:auto}#hours div{font-size:11px}}
+
+:root{color-scheme:dark;background:#000}
+body,header button,#days{background:#000;color:#fafafa}
+small,#days span:last-child,.danger,#warning,#error{color:#ff8f9d}
+#days span:nth-child(7){color:#86baff}
+#days .today{background:#302443;color:#dac6ff}
+article,#days,#days span,.col,#items button{border-color:#343438}
+#hours div,#days,label,#all,#hint,dialog p{color:#c3c3cb}
+.block{color:#17171d;border-color:#08080a;text-shadow:none}
+dialog,dialog button{background:#191919;color:#fafafa}
+dialog::backdrop{background:#000a}
+input,select,.row button{background:#303034;color:#fafafa}
+.row .on,.primary{background:#86baff;color:#11151d}
+#palette .chosen{outline-color:#fff}
+button:focus-visible{outline:2px solid #fff}
 </style>
 <main><header><div><small id="sub"></small><h1></h1></div>
 <button aria-label="일정 추가" onclick="edit()"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg></button>
@@ -14,11 +29,21 @@ dialog{border:0;border-radius:20px;padding:20px;width:min(400px,95vw);color:inhe
 <p id="warning"></p><article><div id="days"></div><div id="grid"></div></article></main>
 <dialog><section><h2></h2><button aria-label="닫기" onclick="dlg.close()">✕</button></section><form></form></dialog>
 <script>
-const $=x=>document.querySelector(x),dlg=$('dialog'),f=$('form'),days=[...'월화수목금토일'],colors=['#ed856e','#f5a45c','#e8b954','#9ec365','#6bc68b','#61bdb4','#749fdf','#9982d9','#c68bdd','#858fae'],key='weekly24.v1',week=[0,1,2,3,4,5,6],work=week.slice(0,5)
+const $=x=>document.querySelector(x),dlg=$('dialog'),f=$('form'),days=[...'월화수목금토일'],colors=['#86baff','#bb9bff','#84ddb0','#ffb478','#ff8f9d','#f5d678','#70d7db','#ffa5dc'],key='weekly24.v1',week=[0,1,2,3,4,5,6],work=week.slice(0,5)
 const eventData=(name,d,a,b,c,place='')=>({name,d,a,b,c,place})
 let data={title:'나의 시간표',sub:'겨울방학',size:'normal',events:[
 eventData('수면',week,1380,420,9),eventData('아침 식사',week,450,510,2),eventData('물리',[0,2,4],540,660,0,'역학'),eventData('화학',[1,3],540,660,4,'일반화학'),eventData('수학',[0,2,4],660,750,6),eventData('영어',[1,3],660,750,7,'독해'),eventData('점심',work,750,810,2),eventData('자율 탐구',[0,3],840,1020,5),eventData('수학',[1,4],840,990,6),eventData('지구과학',[2],840,960,8),eventData('운동',[5,6],600,690,1),eventData('독서',[5],840,960,5),eventData('복습',work,1140,1260,7),eventData('주간 계획',[6],1200,1260,0)]}
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
+const subjects=['수학','물리','화학','지구과학','국어','영어']
+function matchPalette(x){
+ if(x.palette==='timer-v2')return
+ for(const e of x.events){
+  const k=subjects.indexOf(e.name.trim())
+  e.c=k>=0?k:[4,3,5,2,2,6,0,1,7,1][e.c]??0
+ }
+ x.palette='timer-v2'
+}
+matchPalette(data)
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('#warning').textContent='저장이 차단됐어. 설정에서 백업해 줘.'}dlg.close();render()}
 const pad=n=>String(n).padStart(2,'0'),time=n=>pad(Math.floor(n/60))+':'+pad(n%60),span=e=>time(e.a)+' – '+(e.b<e.a?'다음 날 ':'')+time(e.b)
 function pieces(e){return e.d.flatMap(d=>e.b>e.a?[[d,e.a,e.b]]:[[d,e.a,1440],[(d+1)%7,0,e.b]]).filter(p=>p[2]>p[1])}
@@ -37,7 +62,7 @@ el.onclick=ev=>{ev.stopPropagation();edit(i)};cols[d].append(el)
 function clock(){let n=new Date(),d=(n.getDay()+6)%7;$('.now')?.remove();$('.today')?.classList.remove('today');$('#days').children[d+1].className='today';let line=document.createElement('div');line.className='now';line.style.top=(n.getHours()*60+n.getMinutes())/14.4+'%';document.querySelectorAll('.col')[d].append(line)}
 function show(title,html,submit){$('h2').textContent=title;f.innerHTML=html;f.onsubmit=v=>{v.preventDefault();submit?.()};dlg.showModal();dlg.scrollTop=0}
 function edit(i=-1,d=(new Date().getDay()+6)%7,a=540){
-let e=data.events[i]||eventData('',[d],a,(a+60)%1440,data.events.length%10),sel=[...e.d],c=e.c
+let e=data.events[i]||eventData('',[d],a,(a+60)%1440,data.events.length%colors.length),sel=[...e.d],c=e.c
 show(i<0?'일정 추가':'일정 수정','<label>일정 이름<input id="name" required maxlength="48" placeholder="수면, 물리, 자습"></label><label>장소 또는 메모<input id="place" maxlength="60"></label><section>시작 요일<button type="button" id="all">매일</button></section><div class="row" id="pick"></div><div class="row"><label>시작<input required type="time" id="a"></label><label>종료<input required type="time" id="b"></label></div><p id="hint"></p><div class="row" id="palette"></div><p id="error" role="alert"></p><button class="primary">저장</button>'+(i>=0?'<button type="button" class="danger" id="del">일정 삭제</button>':''),()=>{
 let t=read(),err=x=>$('#error').textContent=x
 if(!t.name||!sel.length||t.a===t.b)return err('이름과 시작 요일, 서로 다른 시작·종료 시간을 입력해 줘.')
@@ -51,6 +76,7 @@ $('#pick').innerHTML=days.map((v,k)=>'<button type="button" class="'+(sel.includ
 $('#palette').innerHTML=colors.map((v,k)=>'<button type="button" aria-label="색상 '+(k+1)+'" style="background:'+v+'" class="'+(k===c?'chosen':'')+'"></button>').join('')}
 $('#all').onclick=()=>{sel=sel.length===7?[]:[...week];update()}
 for(let id of ['pick','palette'])$('#'+id).onclick=v=>{let k=[...v.currentTarget.children].indexOf(v.target);if(k<0)return;if(id==='pick')sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k];else c=k;update()}
+$('#name').oninput=()=>{let k=subjects.indexOf($('#name').value.trim());if(k>=0){c=k;update()}}
 $('#a').oninput=$('#b').oninput=update;update()
 if(i>=0)$('#del').onclick=async()=>{if(await approve('선택한 일정의 모든 요일을 삭제할까?')){data.events.splice(i,1);save()}}}
 function list(){show('일정 목록','<div id="items"></div><button type="button" class="primary" onclick="edit()">＋ 일정 추가</button>');data.events.map((e,i)=>[e,i]).sort(([x],[y])=>x.a-y.a).forEach(([e,i])=>{let b=document.createElement('button');b.type='button';b.innerHTML='<i style="background:'+colors[e.c]+'"></i><b></b><p></p>';b.children[1].textContent=e.name;b.lastChild.textContent=(e.d.length===7?'매일':e.d.map(d=>days[d]).join(' '))+' · '+span(e);b.onclick=()=>edit(i);$('#items').append(b)})}
@@ -59,6 +85,6 @@ function settings(){show('시간표 설정','<label>상단 문구<input id="term
 $('#term').value=data.sub;$('#title').value=data.title;$('#size').value=data.size
 $('#clear').onclick=async()=>{if(await approve('수면을 포함한 모든 일정을 지울까?')){data.events=[];save()}}
 $('#backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='timetable.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-$('#file').onchange=async v=>{try{let x=JSON.parse(await v.target.files[0].text());if(!['fit','normal','large'].includes(x.size)||typeof x.title!=='string'||typeof x.sub!=='string'||!Array.isArray(x.events)||!x.events.every(e=>typeof e.name==='string'&&typeof e.place==='string'&&Array.isArray(e.d)&&e.d.every(d=>week.includes(d))&&[e.a,e.b].every(m=>Number.isInteger(m)&&m>=0&&m<1440)&&Number.isInteger(e.c)&&colors[e.c]))throw Error();if(await approve('현재 시간표를 백업으로 교체할까?')){data=x;save()}}catch{alert('시간표 백업 파일을 확인해 줘.')}}}
+$('#file').onchange=async v=>{try{let x=JSON.parse(await v.target.files[0].text());if(!['fit','normal','large'].includes(x.size)||typeof x.title!=='string'||typeof x.sub!=='string'||!Array.isArray(x.events)||!x.events.every(e=>typeof e.name==='string'&&typeof e.place==='string'&&Array.isArray(e.d)&&e.d.every(d=>week.includes(d))&&[e.a,e.b].every(m=>Number.isInteger(m)&&m>=0&&m<1440)&&Number.isInteger(e.c)&&e.c>=0&&e.c<(x.palette==='timer-v2'?colors.length:10)))throw Error();if(await approve('현재 시간표를 백업으로 교체할까?')){matchPalette(x);data=x;save()}}catch{alert('시간표 백업 파일을 확인해 줘.')}}}
 render();setInterval(clock,30000)
 </script></html>
