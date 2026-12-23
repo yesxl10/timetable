@@ -4,7 +4,7 @@
 article{height:calc(100dvh - 102px);min-height:185px;overflow:auto;border:1px solid #e1e2e7;border-radius:16px;scrollbar-width:thin;--h:clamp(34.5px,6vh,63.75px);--edge:clamp(26px,5vw,46px)}
 #days,#grid{display:grid;grid-template-columns:var(--edge) repeat(7,minmax(0,1fr))}#days{position:sticky;top:0;z-index:4;background:white;text-align:center;font-size:13px;color:#65666e;line-height:35px;border-bottom:1px solid #e8e8eb}#days span,.col{border-left:1px solid #343434}#days span:last-child{color:#d56b67}#days span:nth-child(7){color:#5381c1}#days .today{background:#fff2ee;color:#d65e50;font-weight:700}
 #grid{position:relative;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--h) - 1px),#343434 calc(var(--h) - 1px) var(--h))}#hours div{height:var(--h);text-align:right;padding:3px 4px 0 0;font-size:12px;color:#81828a;font-variant-numeric:tabular-nums}.col{position:relative;cursor:pointer}.block{position:absolute;left:0;width:100%;border-radius:2px;color:white;border-bottom:1px solid white;text-align:left;overflow:hidden;padding:0;font-size:clamp(11px,1.95vw,17px);line-height:1.25;word-break:break-all;display:flex;flex-direction:column;align-items:flex-start;text-shadow:0 1px 2px #0002}.block b{padding:4px 4px 0;font-weight:650}.block span{padding:2px 4px;font-size:.83em;opacity:.94}.now{position:absolute;height:2px;background:#ed544c;width:100%;pointer-events:none;z-index:2}.now:before{content:'';position:absolute;left:-3px;top:-2px;border-radius:50%;background:inherit;width:6px;height:6px}
-dialog{border:0;border-radius:20px;padding:20px;width:min(400px,95vw);color:inherit;max-height:94dvh}dialog::backdrop{background:#15192755}h2{margin:0;font-size:20px}section,.row{display:flex;align-items:center;gap:6px}section{justify-content:space-between}label{display:block;flex:1;font-size:13px;color:#60616b;min-width:0;margin:12px 0}input,select{display:block;width:100%;min-width:0;font-size:16px;background:#f4f5f7;margin-top:5px;color:#26272a;min-height:42px}input{cursor:text}button{font-weight:600}.row button{flex:1;padding:10px 0;background:#f3f4f6}.row .on,.primary{background:#30323b;color:white}.primary{width:100%;margin-top:14px}.danger,#warning,#error{color:#c04d43}#palette button{height:29px;border-radius:50%;padding:0;aspect-ratio:1;max-width:29px}#palette .chosen{outline:2px solid #333;outline-offset:2px}#palette{margin:16px 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:13px 6px;justify-items:center}#palette.row button{width:100%;height:auto;max-width:32px}p{font-size:13px;line-height:1.55}#items button{width:100%;text-align:left;border-bottom:1px solid #eee;border-radius:0;font-size:14px;overflow-wrap:anywhere}#items i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}#warning{margin:0}#all{font-size:13px;color:#60616b}#hint{color:#666;margin:0}form{margin:0}
+dialog{border:0;border-radius:20px;padding:20px;width:min(400px,95vw);color:inherit;max-height:94dvh}dialog::backdrop{background:#15192755}h2{margin:0;font-size:20px}section,.row{display:flex;align-items:center;gap:6px}section{justify-content:space-between}label{display:block;flex:1;font-size:13px;color:#60616b;min-width:0;margin:12px 0}input,select{display:block;width:100%;min-width:0;font-size:16px;background:#f4f5f7;margin-top:5px;color:#26272a;min-height:42px}input{cursor:text}button{font-weight:600}.row button{flex:1;padding:10px 0;background:#f3f4f6}.row .on,.primary{background:#30323b;color:white}.primary{width:100%;margin-top:14px}.danger,#warning,#error{color:#c04d43}#palette button{height:29px;border-radius:50%;padding:0;aspect-ratio:1;max-width:29px}#palette .chosen{outline:2px solid #333;outline-offset:2px}#palette{margin:16px 0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:13px 6px;justify-items:center}#palette.row button{width:100%;height:auto;max-width:32px}p{font-size:13px;line-height:1.55}#items button{width:100%;text-align:left;border-bottom:1px solid #eee;border-radius:0;font-size:14px;overflow-wrap:anywhere}#items i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}#warning{margin:0}#all{font-size:13px;color:#60616b}#hint{color:#666;margin:0}form{margin:0}
 @media(max-width:500px){header button{padding:7px}.block b,.block span{padding:3px 2px 0}#palette button{height:auto}#hours div{font-size:11px}}
 
 :root{color-scheme:dark;background:#191919}
@@ -40,7 +40,7 @@ article{height:calc(100dvh - 120px)}
 <p id="warning"></p><article><div id="days"></div><div id="grid"></div></article></main>
 <dialog><section><h2></h2><button aria-label="닫기" onclick="dlg.close()">✕</button></section><form></form></dialog>
 <script>
-const $=x=>document.querySelector(x),dlg=$('dialog'),f=$('form'),days=[...'월화수목금토일'],colors=['#86baff','#bb9bff','#84ddb0','#ffb478','#ff8f9d','#f5d678','#70d7db','#ffa5dc','#E8A2B2','#F2BA96','#EBD58C','#A8C9A1','#8DD1C5','#9DBDE8','#BCA8E5','#9292A6'],colorNames=['하늘색','연보라','연두','주황','코랄','노랑','청록','분홍','더스티 로즈','피치 살구','버터 크림','세이지 그린','소프트 민트','파우더 블루','라일락','라벤더 그레이'],key='weekly24.v1',week=[0,1,2,3,4,5,6],work=week.slice(0,5)
+const $=x=>document.querySelector(x),dlg=$('dialog'),f=$('form'),days=[...'월화수목금토일'],colors=['#86baff','#bb9bff','#84ddb0','#ffb478','#ff8f9d','#f5d678','#70d7db','#ffa5dc','#9292A6'],colorNames=['하늘색','연보라','연두','주황','코랄','노랑','청록','분홍','라벤더 그레이'],key='weekly24.v1',week=[0,1,2,3,4,5,6],work=week.slice(0,5)
 const eventData=(name,d,a,b,c,place='')=>({name,d,a,b,c,place})
 let data={title:'나의 시간표',sub:'겨울방학',size:'normal',events:[
 eventData('수면',week,1380,420,9),eventData('아침 식사',week,450,510,2),eventData('물리',[0,2,4],540,660,0,'역학'),eventData('화학',[1,3],540,660,4,'일반화학'),eventData('수학',[0,2,4],660,750,6),eventData('영어',[1,3],660,750,7,'독해'),eventData('점심',work,750,810,2),eventData('자율 탐구',[0,3],840,1020,5),eventData('수학',[1,4],840,990,6),eventData('지구과학',[2],840,960,8),eventData('운동',[5,6],600,690,1),eventData('독서',[5],840,960,5),eventData('복습',work,1140,1260,7),eventData('주간 계획',[6],1200,1260,0)]}
@@ -55,14 +55,19 @@ if(!book){
 data=book.tables[book.active]
 const subjects=['수학','물리','화학','지구과학','국어','영어']
 function matchPalette(x){
- if(x.palette==='timer-v2')return
+ if(x.palette==='timer-gray')return
+ if(x.palette==='timer-v2'){
+  for(const e of x.events) if(e.c>=8)e.c=[4,3,5,2,6,0,1,8][e.c-8]??8
+  x.palette='timer-gray'
+  return
+ }
  for(const e of x.events){
   const k=subjects.indexOf(e.name.trim())
   e.c=k>=0?k:[4,3,5,2,2,6,0,1,7,1][e.c]??0
  }
- x.palette='timer-v2'
+ x.palette='timer-gray'
 }
-matchPalette(data)
+book.tables.forEach(matchPalette)
 function save(){try{book.tables[book.active]=data;localStorage.setItem(tabsKey,JSON.stringify(book))}catch{$('#warning').textContent='저장이 차단됐어. 설정에서 백업해 줘.'}dlg.close();render()}
 const pad=n=>String(n).padStart(2,'0'),time=n=>pad(Math.floor(n/60))+':'+pad(n%60),span=e=>time(e.a)+' – '+(e.b<e.a?'다음 날 ':'')+time(e.b)
 function pieces(e){return e.d.flatMap(d=>e.b>e.a?[[d,e.a,e.b]]:[[d,e.a,1440],[(d+1)%7,0,e.b]]).filter(p=>p[2]>p[1])}
@@ -76,7 +81,7 @@ function newTab(){
   const name=$('#newName').value.trim()
   if(!name||book.tables.some(t=>t.sub===name)){$('#error').textContent='새로운 탭 이름을 입력해 줘.';return}
   const events=$('#source').value==='copy'?JSON.parse(JSON.stringify(data.events)):[]
-  book.tables.push({sub:name,title:'time table',size:data.size,palette:'timer-v2',events})
+  book.tables.push({sub:name,title:'time table',size:data.size,palette:'timer-gray',events})
   switchTab(book.tables.length-1)
  })
  $('#newName').focus()
@@ -135,7 +140,7 @@ $('#backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObj
 $('#file').onchange=async v=>{try{let x=JSON.parse(await v.target.files[0].text());const batch=x.tables!==undefined
 const incoming=batch?x.tables:[x]
 if(!Array.isArray(incoming)||!incoming.length||(batch&&(!Number.isInteger(x.active)||!incoming[x.active])))throw Error()
-for(const x of incoming){if(!['fit','normal','large'].includes(x.size)||typeof x.title!=='string'||typeof x.sub!=='string'||!Array.isArray(x.events)||!x.events.every(e=>typeof e.name==='string'&&typeof e.place==='string'&&Array.isArray(e.d)&&e.d.every(d=>week.includes(d))&&[e.a,e.b].every(m=>Number.isInteger(m)&&m>=0&&m<1440)&&Number.isInteger(e.c)&&e.c>=0&&e.c<(x.palette==='timer-v2'?colors.length:10)))throw Error();matchPalette(x);if(!x.sub.trim())x.sub='시간표'}
+for(const x of incoming){if(!['fit','normal','large'].includes(x.size)||typeof x.title!=='string'||typeof x.sub!=='string'||!Array.isArray(x.events)||!x.events.every(e=>typeof e.name==='string'&&typeof e.place==='string'&&Array.isArray(e.d)&&e.d.every(d=>week.includes(d))&&[e.a,e.b].every(m=>Number.isInteger(m)&&m>=0&&m<1440)&&Number.isInteger(e.c)&&e.c>=0&&e.c<(x.palette==='timer-v2'?16:x.palette==='timer-gray'?colors.length:10)))throw Error();matchPalette(x);if(!x.sub.trim())x.sub='시간표'}
 if(await approve(batch?'모든 탭을 백업으로 교체할까?':'현재 탭의 일정을 백업으로 교체할까?')){
  if(batch){book=x;switchTab(book.active)}else{data.events=x.events;save()}
 }}catch{alert('시간표 백업 파일을 확인해 줘.')}}}
