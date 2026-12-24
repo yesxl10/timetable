@@ -40,7 +40,7 @@ article{height:calc(100dvh - 120px)}
 <p id="warning"></p><article><div id="days"></div><div id="grid"></div></article></main>
 <dialog><section><h2></h2><button aria-label="닫기" onclick="dlg.close()">✕</button></section><form></form></dialog>
 <script>
-const $=x=>document.querySelector(x),dlg=$('dialog'),f=$('form'),days=[...'월화수목금토일'],colors=['#86baff','#bb9bff','#84ddb0','#ffb478','#ff8f9d','#f5d678','#70d7db','#ffa5dc','#9292A6'],colorNames=['하늘색','연보라','연두','주황','코랄','노랑','청록','분홍','라벤더 그레이'],key='weekly24.v1',week=[0,1,2,3,4,5,6],work=week.slice(0,5)
+const $=x=>document.querySelector(x),dlg=$('dialog'),f=$('form'),days=[...'월화수목금토일'],colors=['#86baff','#bb9bff','#84ddb0','#ffb478','#ff8f9d','#f5d678','#70d7db','#ffa5dc','#9292A6','#E3C6A7'],colorNames=['하늘색','연보라','연두','주황','코랄','노랑','청록','분홍','라벤더 그레이','자습 · 오트밀 베이지'],key='weekly24.v1',week=[0,1,2,3,4,5,6],work=week.slice(0,5)
 const eventData=(name,d,a,b,c,place='')=>({name,d,a,b,c,place})
 let data={title:'나의 시간표',sub:'겨울방학',size:'normal',events:[
 eventData('수면',week,1380,420,9),eventData('아침 식사',week,450,510,2),eventData('물리',[0,2,4],540,660,0,'역학'),eventData('화학',[1,3],540,660,4,'일반화학'),eventData('수학',[0,2,4],660,750,6),eventData('영어',[1,3],660,750,7,'독해'),eventData('점심',work,750,810,2),eventData('자율 탐구',[0,3],840,1020,5),eventData('수학',[1,4],840,990,6),eventData('지구과학',[2],840,960,8),eventData('운동',[5,6],600,690,1),eventData('독서',[5],840,960,5),eventData('복습',work,1140,1260,7),eventData('주간 계획',[6],1200,1260,0)]}
@@ -111,8 +111,13 @@ el.onclick=ev=>{ev.stopPropagation();edit(i)};cols[d].append(el)
 }));clock()}
 function clock(){let n=new Date(),d=(n.getDay()+6)%7;$('.now')?.remove();$('.today')?.classList.remove('today');$('#days').children[d+1].className='today';let line=document.createElement('div');line.className='now';line.style.top=(n.getHours()*60+n.getMinutes())/14.4+'%';document.querySelectorAll('.col')[d].append(line)}
 function show(title,html,submit){$('h2').textContent=title;f.innerHTML=html;f.onsubmit=v=>{v.preventDefault();submit?.()};dlg.showModal();dlg.scrollTop=0}
+function swatches(events,selected){
+ const used=new Set(events.map(t=>t.c))
+ const omit=[7,6,4,5,3,2,1,0,8].find(k=>!used.has(k)&&k!==selected)
+ return Array.from(colors.keys()).filter(k=>k!==omit)
+}
 function edit(i=-1,d=(new Date().getDay()+6)%7,a=540){
-let e=data.events[i]||eventData('',[d],a,(a+60)%1440,data.events.length%colors.length),sel=[...e.d],c=e.c
+let e=data.events[i]||eventData('',[d],a,(a+60)%1440,swatches(data.events).filter(k=>k!==9)[data.events.length%8]),sel=[...e.d],c=e.c
 show(i<0?'일정 추가':'일정 수정','<label>일정 이름<input id="name" required maxlength="48" placeholder="수면, 물리, 자습"></label><label>장소 또는 메모<input id="place" maxlength="60"></label><section>시작 요일<button type="button" id="all">매일</button></section><div class="row" id="pick"></div><div class="row"><label>시작<input required type="time" id="a"></label><label>종료<input required type="time" id="b"></label></div><p id="hint"></p><div class="row" id="palette"></div><p id="error" role="alert"></p><button class="primary">저장</button>'+(i>=0?'<button type="button" class="danger" id="del">일정 삭제</button>':''),()=>{
 let t=read(),err=x=>$('#error').textContent=x
 if(!t.name||!sel.length||t.a===t.b)return err('이름과 시작 요일, 서로 다른 시작·종료 시간을 입력해 줘.')
@@ -123,10 +128,12 @@ $('#name').value=e.name;$('#place').value=e.place;$('#a').value=time(e.a);$('#b'
 function read(){return eventData($('#name').value.trim(),sel.slice().sort(),$('#a').valueAsNumber/60000,$('#b').valueAsNumber/60000,c,$('#place').value.trim())}
 function update(){let t=read(),m=(t.b-t.a+1440)%1440;$('#hint').textContent=m? (t.b<t.a?'다음 날 종료 · ':'')+Math.floor(m/60)+'시간 '+(m%60?m%60+'분':''):''
 $('#pick').innerHTML=days.map((v,k)=>'<button type="button" class="'+(sel.includes(k)?'on':'')+'">'+v+'</button>').join('')
-$('#palette').innerHTML=colors.map((v,k)=>'<button type="button" aria-label="'+colorNames[k]+'" title="'+colorNames[k]+' '+v+'" aria-pressed="'+(k===c)+'" style="background:'+v+'" class="'+(k===c?'chosen':'')+'"></button>').join('')}
+const visible=swatches(data.events,c)
+$('#palette').style.gridTemplateColumns='repeat('+visible.length+',minmax(0,1fr))'
+$('#palette').innerHTML=visible.map(k=>'<button data-color="'+k+'" type="button" aria-label="'+colorNames[k]+'" title="'+colorNames[k]+' '+colors[k]+'" aria-pressed="'+(k===c)+'" style="background:'+colors[k]+'" class="'+(k===c?'chosen':'')+'"></button>').join('')}
 $('#all').onclick=()=>{sel=sel.length===7?[]:[...week];update()}
-for(let id of ['pick','palette'])$('#'+id).onclick=v=>{let k=[...v.currentTarget.children].indexOf(v.target);if(k<0)return;if(id==='pick')sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k];else c=k;update()}
-$('#name').oninput=()=>{let k=subjects.indexOf($('#name').value.trim());if(k>=0){c=k;update()}}
+for(let id of ['pick','palette'])$('#'+id).onclick=v=>{let k=[...v.currentTarget.children].indexOf(v.target);if(k<0)return;if(id==='pick')sel=sel.includes(k)?sel.filter(x=>x!==k):[...sel,k];else c=Number(v.target.dataset.color);update()}
+$('#name').oninput=()=>{let name=$('#name').value.trim(),k=name.includes('자습')?9:subjects.indexOf(name);if(k>=0){c=k;update()}}
 $('#a').oninput=$('#b').oninput=update;update()
 if(i>=0)$('#del').onclick=async()=>{if(await approve('선택한 일정의 모든 요일을 삭제할까?')){data.events.splice(i,1);save()}}}
 function list(){show('일정 목록','<div id="items"></div><button type="button" class="primary" onclick="edit()">＋ 일정 추가</button>');data.events.map((e,i)=>[e,i]).sort(([x],[y])=>x.a-y.a).forEach(([e,i])=>{let b=document.createElement('button');b.type='button';b.innerHTML='<i style="background:'+colors[e.c]+'"></i><b></b><p></p>';b.children[1].textContent=e.name;b.lastChild.textContent=(e.d.length===7?'매일':e.d.map(d=>days[d]).join(' '))+' · '+span(e);b.onclick=()=>edit(i);$('#items').append(b)})}
